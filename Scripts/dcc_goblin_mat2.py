@@ -1,0 +1,17 @@
+import unreal
+ml=unreal.MaterialEditingLibrary
+m=unreal.load_asset('/Game/DCC/Goblin/M_Goblin')
+base=ml.get_material_property_input_node(m,unreal.MaterialProperty.MP_BASE_COLOR)
+tint=ml.create_material_expression(m,unreal.MaterialExpressionVectorParameter,-300,-350)
+tint.set_editor_property('parameter_name','Tint'); tint.set_editor_property('default_value',unreal.LinearColor(1,1,1,1))
+mul=ml.create_material_expression(m,unreal.MaterialExpressionMultiply,-100,-250)
+ml.connect_material_expressions(base,'RGB',mul,'A'); ml.connect_material_expressions(tint,'',mul,'B')
+ml.connect_material_property(mul,'',unreal.MaterialProperty.MP_BASE_COLOR)
+k=ml.create_material_expression(m,unreal.MaterialExpressionConstant,-100,-100); k.set_editor_property('r',0.12)
+em=ml.create_material_expression(m,unreal.MaterialExpressionMultiply,100,-150)
+ml.connect_material_expressions(mul,'',em,'A'); ml.connect_material_expressions(k,'',em,'B')
+ml.connect_material_property(em,'',unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+ml.recompile_material(m)
+unreal.EditorAssetLibrary.save_asset('/Game/DCC/Goblin/M_Goblin',False)
+open(unreal.Paths.project_saved_dir()+'DCC_mat2.txt','w').write('ok base=%s'%base)
+unreal.SystemLibrary.execute_console_command(None,'QUIT_EDITOR')

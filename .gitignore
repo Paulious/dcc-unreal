@@ -1,0 +1,23 @@
+# Unreal build / cache output
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.suo
+*.VC.db
+
+# Third-party Fab packs: re-download from your Fab library (licence + size)
+Content/Dungeon/
+Content/SoulCave/
+Content/Characters/
+
+# Blender backups, test renders and superseded rig drafts (rebuildable from /scripts)
+*.blend1
+PrincessDonut/diag/
+PrincessDonut/PrincessDonut_Rig_v0[4-9].blend
+PrincessDonut/PrincessDonut_Rig_v1[0-4].blend
+PrincessDonut/PrincessDonut_Rig_v15[ac].blend
+PrincessDonut/PrincessDonut_Rig_v16*.blend
+PrincessDonut/PrincessDonut_Rig_v17.blend
