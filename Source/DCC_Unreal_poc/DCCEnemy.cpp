@@ -62,6 +62,8 @@ ADCCEnemy::ADCCEnemy()
 void ADCCEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+	// The enemy card reads the first actor tag. Placed goblins can set their own. Others use their display name.
+	if (Tags.Num() == 0 && !DisplayName.IsEmpty()) { Tags.Add(FName(*DisplayName)); }
 	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
 	if (bFitToScale)
 	{

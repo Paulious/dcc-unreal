@@ -21,7 +21,7 @@ void ADCCGuildmaster::Interact(ADCCPlayerController* PC)
 	if (!HasAuthority() || !PC) { return; }
 	ADCCPlayerState* PS = PC->GetPlayerState<ADCCPlayerState>();
 	if (!PS) { return; }
-	PS->Toast(TEXT("Guildmaster"), TEXT("Left mouse / F: attack.  E: use things.  B: open a box, but only in a safe room."), FLinearColor::White, 9.f);
+	PS->Toast(TEXT("Guildmaster"), TEXT("Left mouse or F punches the nearest goblin. Hold right mouse to block. Left Shift dodges. E uses things. B opens a box in a safe room."), FLinearColor::White, 9.f);
 	PS->Toast(TEXT("Guildmaster"), TEXT("Neighbourhood bosses lock the door behind you. Dodge the red circles. Kill it for loot and a map."), FLinearColor::White, 9.f);
 	PS->AwardAchievement(FName("TutorialGuild"));
 }

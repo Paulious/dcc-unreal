@@ -22,6 +22,10 @@
 		{
 			"Name": "FullBodyIK",
 			"Enabled": true
+		},
+		{
+			"Name": "Flow",
+			"Enabled": true
 		}
 	],
 	"Modules": [

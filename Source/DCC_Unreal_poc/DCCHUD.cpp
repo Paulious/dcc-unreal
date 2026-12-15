@@ -22,15 +22,51 @@ void ADCCHUD::AddToast(const FString& Title, const FString& Body, FLinearColor C
 
 void ADCCHUD::Bar(float X, float Y, float W, float H, float Frac, FLinearColor Fill)
 {
-	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.6f), X - 2, Y - 2, W + 4, H + 4);
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.72f), X - 3, Y - 3, W + 6, H + 6);
 	DrawRect(Fill, X, Y, W * FMath::Clamp(Frac, 0.f, 1.f), H);
+}
+
+float ADCCHUD::DrawWrapped(UFont* Font, const FString& Text, float X, float Y, float MaxW, float Scale, const FLinearColor& Color)
+{
+	TArray<FString> Words;
+	Text.ParseIntoArray(Words, TEXT(" "), true);
+	if (Words.Num() == 0) { return Y; }
+	FString Line;
+	auto Flush = [&]()
+	{
+		if (Line.IsEmpty()) { return; }
+		float TW = 0.f, TH = 0.f;
+		GetTextSize(Line, TW, TH, Font, Scale);
+		DrawText(Line, Color, X, Y, Font, Scale);
+		Y += TH + 8.f;
+		Line.Reset();
+	};
+	for (const FString& Word : Words)
+	{
+		const FString Trial = Line.IsEmpty() ? Word : Line + TEXT(" ") + Word;
+		float TW = 0.f, TH = 0.f;
+		GetTextSize(Trial, TW, TH, Font, Scale);
+		if (TW > MaxW && !Line.IsEmpty())
+		{
+			Flush();
+			Line = Word;
+		}
+		else
+		{
+			Line = Trial;
+		}
+	}
+	Flush();
+	return Y;
 }
 
 void ADCCHUD::DrawHUD()
 {
 	Super::DrawHUD();
 	if (!Canvas || !GetWorld()) { return; }
-	UFont* Font = GEngine->GetMediumFont();
+	UFont* Font = GEngine->GetLargeFont();
+	if (!Font) { Font = GEngine->GetMediumFont(); }
+	UFont* Small = GEngine->GetMediumFont();
 	const double Now = GetWorld()->GetTimeSeconds();
 	ADCCPlayerController* PC = Cast<ADCCPlayerController>(GetOwningPlayerController());
 	ADCCPlayerState* PS = PC ? PC->GetPlayerState<ADCCPlayerState>() : nullptr;
@@ -39,7 +75,10 @@ void ADCCHUD::DrawHUD()
 	// Collapse timer
 	if (const ADCCGameState* GS = GetWorld()->GetGameState<ADCCGameState>())
 	{
-		DrawText(GS->GetCollapseText(), FLinearColor(1.f, 0.8f, 0.3f), W * 0.5f - 170.f, 12.f, Font, 1.0f);
+		const FString Collapse = GS->GetCollapseText();
+		float TW = 0.f, TH = 0.f;
+		GetTextSize(Collapse, TW, TH, Font, 1.05f);
+		DrawText(Collapse, FLinearColor(1.f, 0.85f, 0.4f), (W - TW) * 0.5f, 18.f, Font, 1.05f);
 	}
 
 	// Player panel
@@ -55,13 +94,21 @@ void ADCCHUD::DrawHUD()
 				HP = FString::Printf(TEXT("%d / %d"), FMath::CeilToInt(S->Health), FMath::RoundToInt(S->MaxHealth));
 			}
 		}
-		Bar(30.f, H - 70.f, 300.f, 22.f, Frac, FLinearColor(0.8f, 0.15f, 0.15f));
-		DrawText(HP, FLinearColor::White, 36.f, H - 68.f, Font, 0.9f);
-		Bar(30.f, H - 40.f, 300.f, 10.f, (float)PS->XP / FMath::Max(1, PS->XPForNextLevel()), FLinearColor(0.3f, 0.6f, 1.f));
-		DrawText(FString::Printf(TEXT("Crawler #%d   Level %d   Stars %d   Maps %d   Bronze Boxes %d"),
-			PS->CrawlerNumber, PS->CrawlerLevel, PS->BossStars, PS->MapsFound, PS->GetItemCount(DCC::BronzeBox)),
-			FLinearColor::White, 30.f, H - 100.f, Font, 0.85f);
-		if (PS->bInSafeRoom) { DrawText(TEXT("SAFE ROOM"), FLinearColor(0.4f, 0.8f, 1.f), 30.f, H - 130.f, Font, 1.0f); }
+		const FString Status = FString::Printf(TEXT("Crawler #%d    Level %d    Stars %d    Maps %d    Bronze Boxes %d"),
+			PS->CrawlerNumber, PS->CrawlerLevel, PS->BossStars, PS->MapsFound, PS->GetItemCount(DCC::BronzeBox));
+		float StatusScale = 1.05f;
+		float SW = 0.f, SH = 0.f;
+		GetTextSize(Status, SW, SH, Font, StatusScale);
+		while (SW > W - 70.f && StatusScale > 0.65f)
+		{
+			StatusScale -= 0.05f;
+			GetTextSize(Status, SW, SH, Font, StatusScale);
+		}
+		DrawText(Status, FLinearColor::White, 36.f, H - 168.f, Font, StatusScale);
+		if (PS->bInSafeRoom) { DrawText(TEXT("SAFE ROOM"), FLinearColor(0.45f, 0.85f, 1.f), 36.f, H - 210.f, Font, 1.15f); }
+		Bar(36.f, H - 112.f, 460.f, 32.f, Frac, FLinearColor(0.8f, 0.15f, 0.15f));
+		DrawText(HP, FLinearColor::White, 48.f, H - 108.f, Font, 1.0f);
+		Bar(36.f, H - 64.f, 460.f, 16.f, (float)PS->XP / FMath::Max(1, PS->XPForNextLevel()), FLinearColor(0.3f, 0.6f, 1.f));
 	}
 
 	// Boss bar
@@ -94,11 +141,12 @@ void ADCCHUD::DrawHUD()
 			if (S.Z <= 0.f) { continue; }
 			const float Fade = FMath::Clamp((1800.f - Dist) / 600.f, 0.f, 1.f);
 			const FLinearColor Tint = E->BodyColor;
-			const float BarW = 90.f;
+			const float BarW = 140.f;
+			const float NameScale = 1.05f;
 			float TW = 0.f, TH = 0.f;
-			GetTextSize(E->DisplayName, TW, TH, Font, 0.8f);
-			DrawText(E->DisplayName, FLinearColor(FMath::Lerp(1.f, Tint.R, 0.5f), FMath::Lerp(1.f, Tint.G, 0.5f), FMath::Lerp(1.f, Tint.B, 0.5f), Fade), S.X - TW * 0.5f, S.Y - 26.f, Font, 0.8f);
-			Bar(S.X - BarW * 0.5f, S.Y - 8.f, BarW, 7.f, E->Stats->GetHealthFraction(), FLinearColor(0.8f, 0.12f, 0.12f, Fade));
+			GetTextSize(E->DisplayName, TW, TH, Small ? Small : Font, NameScale);
+			DrawText(E->DisplayName, FLinearColor(FMath::Lerp(1.f, Tint.R, 0.5f), FMath::Lerp(1.f, Tint.G, 0.5f), FMath::Lerp(1.f, Tint.B, 0.5f), Fade), S.X - TW * 0.5f, S.Y - 36.f, Small ? Small : Font, NameScale);
+			Bar(S.X - BarW * 0.5f, S.Y - 8.f, BarW, 10.f, E->Stats->GetHealthFraction(), FLinearColor(0.8f, 0.12f, 0.12f, Fade));
 		}
 	}
 
@@ -109,19 +157,62 @@ void ADCCHUD::DrawHUD()
 		{
 			if (const IDCCInteractable* I = Cast<IDCCInteractable>(T))
 			{
-				DrawText(I->GetInteractPrompt(PC), FLinearColor::White, W * 0.5f - 120.f, H * 0.62f, Font, 1.0f);
+				const FString Prompt = I->GetInteractPrompt(PC);
+				float TW = 0.f, TH = 0.f;
+				GetTextSize(Prompt, TW, TH, Font, 1.15f);
+				const float PX = FMath::Max(24.f, (W - TW) * 0.5f);
+				DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.62f), PX - 18.f, H * 0.62f - 10.f, TW + 36.f, TH + 22.f);
+				DrawText(Prompt, FLinearColor::White, PX, H * 0.62f, Font, 1.15f);
 			}
 		}
 	}
 
-	// Toasts
+	// Toasts. Wide left-side plates so a 1600-wide window can hold a full sentence.
 	Toasts.RemoveAll([Now](const FDCCToast& T) { return T.Expires < Now; });
-	float Y = 100.f;
+	float Y = 78.f;
+	const float BoxW = FMath::Clamp(W - 80.f, 520.f, 1100.f);
+	const float BoxX = 28.f;
+	const float TextW = BoxW - 48.f;
 	for (const FDCCToast& T : Toasts)
 	{
-		DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.55f), W - 640.f, Y - 4.f, 620.f, 56.f);
-		DrawText(T.Title, T.Color, W - 630.f, Y, Font, 1.0f);
-		DrawText(T.Body, FLinearColor(0.9f, 0.9f, 0.9f), W - 630.f, Y + 24.f, Font, 0.8f);
-		Y += 64.f;
+		float TitleW = 0.f, TitleH = 0.f;
+		float TitleScale = 1.15f;
+		GetTextSize(T.Title, TitleW, TitleH, Font, TitleScale);
+		while (TitleW > TextW && TitleScale > 0.75f)
+		{
+			TitleScale -= 0.05f;
+			GetTextSize(T.Title, TitleW, TitleH, Font, TitleScale);
+		}
+		float BodyH = 0.f;
+		{
+			TArray<FString> Words;
+			T.Body.ParseIntoArray(Words, TEXT(" "), true);
+			FString Line;
+			for (const FString& Word : Words)
+			{
+				const FString Trial = Line.IsEmpty() ? Word : Line + TEXT(" ") + Word;
+				float TW = 0.f, TH = 0.f;
+				GetTextSize(Trial, TW, TH, Font, 1.0f);
+				if (TW > TextW && !Line.IsEmpty())
+				{
+					BodyH += TH + 8.f;
+					Line = Word;
+				}
+				else { Line = Trial; }
+			}
+			if (!Line.IsEmpty())
+			{
+				float TW = 0.f, TH = 0.f;
+				GetTextSize(Line, TW, TH, Font, 1.0f);
+				BodyH += TH;
+			}
+		}
+		const float BoxH = 22.f + TitleH + 10.f + BodyH + 16.f;
+		if (Y + BoxH > H - 230.f) { break; }
+		DrawRect(FLinearColor(0.02f, 0.015f, 0.01f, 0.82f), BoxX, Y, BoxW, BoxH);
+		DrawRect(T.Color, BoxX, Y, 8.f, BoxH);
+		DrawText(T.Title, T.Color, BoxX + 24.f, Y + 12.f, Font, TitleScale);
+		DrawWrapped(Font, T.Body, BoxX + 24.f, Y + 18.f + TitleH, TextW, 1.0f, FLinearColor(0.95f, 0.93f, 0.88f));
+		Y += BoxH + 14.f;
 	}
 }

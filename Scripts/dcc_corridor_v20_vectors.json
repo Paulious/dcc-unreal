@@ -1,0 +1,2255 @@
+{
+  "level": "/Game/DCC/L_DCC_HybridWorld_v20",
+  "units": "cm",
+  "forward": "+X looks down the corridor from the stair",
+  "stair": {
+    "rise": 15,
+    "run": 30,
+    "steps": 14,
+    "width": 400,
+    "top_z": 210
+  },
+  "corridor": {
+    "modules": 8,
+    "module": 512,
+    "wall_y": 262,
+    "wall_scale": 0.8,
+    "height": 402
+  },
+  "rooms": {
+    "guild": {
+      "door_module": 1,
+      "side": 1,
+      "depth": 520
+    },
+    "restroom": {
+      "door_module": 3,
+      "side": -1,
+      "depth": 500
+    }
+  },
+  "sounds": [
+    {"label": "DCC_V20_Snd_Welcome", "kind": "AmbientSound", "sound": "/Game/DCC/Audio/Voice/SW_Voice_WelcomeFloor", "loc": [-620, 0, 220], "volume": 1.0, "inner": 900, "falloff": 1800},
+    {"label": "DCC_V20_Snd_Wind_A", "kind": "AmbientSound", "sound": "/Game/SoulCave/Sound/Wav/AmbientLooping/CaveWind13", "loc": [400, 0, 220], "volume": 0.22, "inner": 700, "falloff": 1400},
+    {"label": "DCC_V20_Snd_Wind_B", "kind": "AmbientSound", "sound": "/Game/SoulCave/Sound/Wav/AmbientLooping/CaveWind13", "loc": [1800, 0, 220], "volume": 0.22, "inner": 700, "falloff": 1400},
+    {"label": "DCC_V20_Snd_Wind_C", "kind": "AmbientSound", "sound": "/Game/SoulCave/Sound/Wav/AmbientLooping/CaveWind13", "loc": [3200, 0, 220], "volume": 0.22, "inner": 700, "falloff": 1400},
+    {"label": "DCC_V20_Snd_Drip_Hall", "kind": "AmbientSound", "sound": "/Game/SoulCave/Sound/Wav/AmbientLooping/WaterDrips02", "loc": [2560, 40, 300], "volume": 0.2, "inner": 500, "falloff": 900},
+    {"label": "DCC_V20_Snd_Drip_Rest", "kind": "AmbientSound", "sound": "/Game/SoulCave/Sound/Wav/AmbientLooping/WaterDrips02", "loc": [1872, -640, 180], "volume": 0.32, "inner": 350, "falloff": 500},
+    {"label": "DCC_V20_Snd_Bed", "kind": "AmbientSound", "sound": "/Game/Dungeon/Audio/S_Cave_Audio", "loc": [2048, 0, 180], "volume": 0.08, "inner": 1600, "falloff": 2200},
+    {"label": "DCC_V20_Snd_Guild", "kind": "BP_DCC_VoicePad", "sound": "/Game/DCC/Audio/Voice/SW_Voice_Guildmaster", "loc": [768, 520, 110], "extent": [180, 180, 150]},
+    {"label": "DCC_V20_Snd_Safe", "kind": "BP_DCC_VoicePad", "sound": "/Game/DCC/Audio/Voice/SW_Voice_SafeZone", "loc": [1792, -520, 110], "extent": [180, 180, 150]}
+  ],
+  "game_mode": "/Script/DCC_Unreal_poc.DCCGameMode",
+  "goblins": [
+    {"label": "DCC_V20_Goblin_1", "kind": "lurk", "loc": [3400, -70, 120], "yaw": 180},
+    {"label": "DCC_V20_Goblin_2", "kind": "lurk", "loc": [3680, 80, 120], "yaw": 180},
+    {"label": "DCC_V20_Goblin_3", "kind": "lurk", "loc": [3920, -20, 120], "yaw": 180}
+  ],
+  "placed": [
+    {
+      "label": "DCC_V20_Floor_0",
+      "kind": "SM_Ground",
+      "loc": [
+        256.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_0",
+      "kind": "SM_Ground",
+      "loc": [
+        256.0,
+        0.0,
+        402.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_1",
+      "kind": "SM_Ground",
+      "loc": [
+        768.0,
+        0.0,
+        -0.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_1",
+      "kind": "SM_Ground",
+      "loc": [
+        768.0,
+        0.0,
+        402.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_2",
+      "kind": "SM_Ground",
+      "loc": [
+        1280.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_2",
+      "kind": "SM_Ground",
+      "loc": [
+        1280.0,
+        0.0,
+        402.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_3",
+      "kind": "SM_Ground",
+      "loc": [
+        1792.0,
+        0.0,
+        -0.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_3",
+      "kind": "SM_Ground",
+      "loc": [
+        1792.0,
+        0.0,
+        402.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_4",
+      "kind": "SM_Ground",
+      "loc": [
+        2304.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_4",
+      "kind": "SM_Ground",
+      "loc": [
+        2304.0,
+        0.0,
+        402.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_5",
+      "kind": "SM_Ground",
+      "loc": [
+        2816.0,
+        0.0,
+        -0.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_5",
+      "kind": "SM_Ground",
+      "loc": [
+        2816.0,
+        0.0,
+        402.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_6",
+      "kind": "SM_Ground",
+      "loc": [
+        3328.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_6",
+      "kind": "SM_Ground",
+      "loc": [
+        3328.0,
+        0.0,
+        402.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Floor_7",
+      "kind": "SM_Ground",
+      "loc": [
+        3840.0,
+        0.0,
+        -0.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Ceil_7",
+      "kind": "SM_Ground",
+      "loc": [
+        3840.0,
+        0.0,
+        402.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        1.875,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_WalkSlab",
+      "kind": "collision",
+      "loc": [
+        1700.0,
+        0.0,
+        -22.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        52.0,
+        18.0,
+        0.35
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_0_1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        256.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_0_1",
+      "kind": "collision",
+      "loc": [
+        256.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_0_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        256.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_0_1",
+      "kind": "SM_Torch",
+      "loc": [
+        256.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_0_1",
+      "kind": "light",
+      "loc": [
+        256.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_0_-1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        256.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_0_-1",
+      "kind": "collision",
+      "loc": [
+        256.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_0_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        256.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_0_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        256.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_0_-1",
+      "kind": "light",
+      "loc": [
+        256.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Arch_1_1_-1",
+      "kind": "SM_Arch",
+      "loc": [
+        634.8,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Fill_1_1_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        525.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.103,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Arch_1_1_1",
+      "kind": "SM_Arch",
+      "loc": [
+        901.2,
+        262.0,
+        0.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Fill_1_1_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        1011.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.103,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Jamb_1_1_a",
+      "kind": "collision",
+      "loc": [
+        590.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.56,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Jamb_1_1_b",
+      "kind": "collision",
+      "loc": [
+        946.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.56,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Lintel_1_1",
+      "kind": "collision",
+      "loc": [
+        768.0,
+        262.0,
+        341.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        1.22
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_1_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        768.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_1_-1",
+      "kind": "collision",
+      "loc": [
+        768.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_1_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        768.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_1_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        768.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_1_-1",
+      "kind": "light",
+      "loc": [
+        768.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_2_1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        1280.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_2_1",
+      "kind": "collision",
+      "loc": [
+        1280.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_2_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        1280.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_2_1",
+      "kind": "SM_Torch",
+      "loc": [
+        1280.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_2_1",
+      "kind": "light",
+      "loc": [
+        1280.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_2_-1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        1280.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_2_-1",
+      "kind": "collision",
+      "loc": [
+        1280.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_2_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        1280.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_2_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        1280.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_2_-1",
+      "kind": "light",
+      "loc": [
+        1280.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_3_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        1792.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_3_1",
+      "kind": "collision",
+      "loc": [
+        1792.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_3_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        1792.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_3_1",
+      "kind": "SM_Torch",
+      "loc": [
+        1792.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_3_1",
+      "kind": "light",
+      "loc": [
+        1792.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Arch_3_-1_-1",
+      "kind": "SM_Arch",
+      "loc": [
+        1658.8,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Fill_3_-1_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        1549.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.103,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Arch_3_-1_1",
+      "kind": "SM_Arch",
+      "loc": [
+        1925.2,
+        -262.0,
+        0.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Fill_3_-1_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        2035.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.103,
+        0.8,
+        0.799
+      ]
+    },
+    {
+      "label": "DCC_V20_Jamb_3_-1_a",
+      "kind": "collision",
+      "loc": [
+        1614.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.56,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Jamb_3_-1_b",
+      "kind": "collision",
+      "loc": [
+        1970.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.56,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Lintel_3_-1",
+      "kind": "collision",
+      "loc": [
+        1792.0,
+        -262.0,
+        341.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        1.22
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_4_1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        2304.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_4_1",
+      "kind": "collision",
+      "loc": [
+        2304.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_4_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        2304.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_4_1",
+      "kind": "SM_Torch",
+      "loc": [
+        2304.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_4_1",
+      "kind": "light",
+      "loc": [
+        2304.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_4_-1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        2304.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_4_-1",
+      "kind": "collision",
+      "loc": [
+        2304.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_4_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        2304.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_4_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        2304.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_4_-1",
+      "kind": "light",
+      "loc": [
+        2304.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_5_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        2816.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_5_1",
+      "kind": "collision",
+      "loc": [
+        2816.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_5_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        2816.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_5_1",
+      "kind": "SM_Torch",
+      "loc": [
+        2816.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_5_1",
+      "kind": "light",
+      "loc": [
+        2816.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_5_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        2816.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_5_-1",
+      "kind": "collision",
+      "loc": [
+        2816.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_5_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        2816.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_5_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        2816.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_5_-1",
+      "kind": "light",
+      "loc": [
+        2816.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_6_1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        3328.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_6_1",
+      "kind": "collision",
+      "loc": [
+        3328.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_6_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        3328.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_6_1",
+      "kind": "SM_Torch",
+      "loc": [
+        3328.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_6_1",
+      "kind": "light",
+      "loc": [
+        3328.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_6_-1",
+      "kind": "SM_Wall_01",
+      "loc": [
+        3328.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_6_-1",
+      "kind": "collision",
+      "loc": [
+        3328.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_6_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        3328.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_6_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        3328.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_6_-1",
+      "kind": "light",
+      "loc": [
+        3328.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_7_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        3840.0,
+        262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_7_1",
+      "kind": "collision",
+      "loc": [
+        3840.0,
+        262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_7_1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        3840.0,
+        222.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_7_1",
+      "kind": "SM_Torch",
+      "loc": [
+        3840.0,
+        192.0,
+        210.0
+      ],
+      "yaw": 180.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_7_1",
+      "kind": "light",
+      "loc": [
+        3840.0,
+        152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Wall_7_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        3840.0,
+        -262.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_WallCol_7_-1",
+      "kind": "collision",
+      "loc": [
+        3840.0,
+        -262.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Door_7_-1",
+      "kind": "SM_Dungeon_door",
+      "loc": [
+        3840.0,
+        -222.0,
+        -0.5
+      ],
+      "yaw": -90.0,
+      "scale": [
+        1.207,
+        1.207,
+        1.207
+      ]
+    },
+    {
+      "label": "DCC_V20_Torch_7_-1",
+      "kind": "SM_Torch",
+      "loc": [
+        3840.0,
+        -192.0,
+        210.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "label": "DCC_V20_Light_7_-1",
+      "kind": "light",
+      "loc": [
+        3840.0,
+        -152.0,
+        230.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_EndWall",
+      "kind": "collision",
+      "loc": [
+        4096.0,
+        0.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.4,
+        5.24,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_EndVis",
+      "kind": "SM_Wall_00",
+      "loc": [
+        4096.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_00",
+      "kind": "step",
+      "loc": [
+        -15.0,
+        0.0,
+        7.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_01",
+      "kind": "step",
+      "loc": [
+        -45.0,
+        0.0,
+        22.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_02",
+      "kind": "step",
+      "loc": [
+        -75.0,
+        0.0,
+        37.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_03",
+      "kind": "step",
+      "loc": [
+        -105.0,
+        0.0,
+        52.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_04",
+      "kind": "step",
+      "loc": [
+        -135.0,
+        0.0,
+        67.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_05",
+      "kind": "step",
+      "loc": [
+        -165.0,
+        0.0,
+        82.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_06",
+      "kind": "step",
+      "loc": [
+        -195.0,
+        0.0,
+        97.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_07",
+      "kind": "step",
+      "loc": [
+        -225.0,
+        0.0,
+        112.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_08",
+      "kind": "step",
+      "loc": [
+        -255.0,
+        0.0,
+        127.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_09",
+      "kind": "step",
+      "loc": [
+        -285.0,
+        0.0,
+        142.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_10",
+      "kind": "step",
+      "loc": [
+        -315.0,
+        0.0,
+        157.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_11",
+      "kind": "step",
+      "loc": [
+        -345.0,
+        0.0,
+        172.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_12",
+      "kind": "step",
+      "loc": [
+        -375.0,
+        0.0,
+        187.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Step_13",
+      "kind": "step",
+      "loc": [
+        -405.0,
+        0.0,
+        202.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_Landing",
+      "kind": "step",
+      "loc": [
+        -620.0,
+        0.0,
+        202.5
+      ],
+      "yaw": 0.0,
+      "scale": [
+        4.0,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "label": "DCC_V20_PlayerStart",
+      "kind": "player",
+      "loc": [
+        -620.0,
+        0.0,
+        300.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Floor",
+      "kind": "SM_Ground",
+      "loc": [
+        768.0,
+        522.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        2.167,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Ceil",
+      "kind": "SM_Ground",
+      "loc": [
+        768.0,
+        522.0,
+        402.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        2.167,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Back",
+      "kind": "collision",
+      "loc": [
+        768.0,
+        782.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_BackVis",
+      "kind": "SM_Wall_00",
+      "loc": [
+        768.0,
+        782.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Side_-1",
+      "kind": "collision",
+      "loc": [
+        512.0,
+        522.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.4,
+        5.2,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_SideVis_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        512.0,
+        522.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Side_1",
+      "kind": "collision",
+      "loc": [
+        1024.0,
+        522.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.4,
+        5.2,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_SideVis_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        1024.0,
+        522.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Table",
+      "kind": "SM_Table",
+      "loc": [
+        768.0,
+        562.0,
+        -0.3
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.704,
+        0.704,
+        0.704
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_BenchL",
+      "kind": "SM_Dungeon_bench",
+      "loc": [
+        628.0,
+        442.0,
+        -0.4
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.977,
+        0.977,
+        0.977
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_BenchR",
+      "kind": "SM_Dungeon_bench",
+      "loc": [
+        908.0,
+        442.0,
+        -0.4
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.977,
+        0.977,
+        0.977
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Chair",
+      "kind": "SM_Scribe_Chair",
+      "loc": [
+        768.0,
+        682.0,
+        -0.1
+      ],
+      "yaw": 180.0,
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ]
+    },
+    {
+      "label": "DCC_V20_Guild_Light",
+      "kind": "light",
+      "loc": [
+        768.0,
+        522.0,
+        220.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Floor",
+      "kind": "SM_Ground",
+      "loc": [
+        1792.0,
+        -512.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        2.083,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Ceil",
+      "kind": "SM_Ground",
+      "loc": [
+        1792.0,
+        -512.0,
+        402.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        2.133,
+        2.083,
+        -1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Back",
+      "kind": "collision",
+      "loc": [
+        1792.0,
+        -762.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        5.12,
+        0.4,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_BackVis",
+      "kind": "SM_Wall_00",
+      "loc": [
+        1792.0,
+        -762.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Side_-1",
+      "kind": "collision",
+      "loc": [
+        1536.0,
+        -512.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.4,
+        5.0,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_SideVis_-1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        1536.0,
+        -512.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Side_1",
+      "kind": "collision",
+      "loc": [
+        2048.0,
+        -512.0,
+        201.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.4,
+        5.0,
+        4.02
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_SideVis_1",
+      "kind": "SM_Wall_00",
+      "loc": [
+        2048.0,
+        -512.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_WC",
+      "kind": "SM_Dungeon_wc",
+      "loc": [
+        1872.0,
+        -512.0,
+        -0.5
+      ],
+      "yaw": 90.0,
+      "scale": [
+        2.569,
+        2.569,
+        2.569
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Bed",
+      "kind": "SM_Dungeon_bed",
+      "loc": [
+        1712.0,
+        -552.0,
+        0.1
+      ],
+      "yaw": 0.0,
+      "scale": [
+        0.981,
+        0.981,
+        0.981
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Bowl",
+      "kind": "SM_Dungeon_bowl",
+      "loc": [
+        1872.0,
+        -432.0,
+        -0.1
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.177,
+        1.177,
+        1.177
+      ]
+    },
+    {
+      "label": "DCC_V20_Rest_Light",
+      "kind": "light",
+      "loc": [
+        1792.0,
+        -512.0,
+        180.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Sky",
+      "kind": "sky",
+      "loc": [
+        0.0,
+        0.0,
+        300.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Fog",
+      "kind": "fog",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "label": "DCC_V20_Post",
+      "kind": "post",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

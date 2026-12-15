@@ -49,13 +49,22 @@ void ADCCGameMode::PostLogin(APlayerController* NewPlayer)
 	if (PS && GS) { PS->CrawlerNumber = GS->NextCrawlerNumber++; }
 
 	TWeakObjectPtr<ADCCPlayerState> Weak(PS);
+	const bool bExplore = GetWorld() && GetWorld()->GetMapName().Contains(TEXT("HybridWorld_v22"));
 	FTimerHandle H;
-	GetWorldTimerManager().SetTimer(H, FTimerDelegate::CreateLambda([Weak]()
+	GetWorldTimerManager().SetTimer(H, FTimerDelegate::CreateLambda([Weak, bExplore]()
 	{
 		if (ADCCPlayerState* P = Weak.Get())
 		{
-			P->Toast(TEXT("Welcome to the World Dungeon"), FString::Printf(TEXT("You are Crawler #%d. Descend before the level collapses."), P->CrawlerNumber), FLinearColor(1.f, 0.8f, 0.3f), 8.f);
-			P->Toast(TEXT("Find the Tutorial Guild"), TEXT("Talk to the Guildmaster near the big building (E)."), FLinearColor::White, 8.f);
+			if (bExplore)
+			{
+				P->Toast(TEXT("The buried city"), FString::Printf(TEXT("You are Crawler #%d. This part of the first floor is empty. Walk it."), P->CrawlerNumber), FLinearColor(1.f, 0.8f, 0.3f), 16.f);
+				P->Toast(TEXT("Getting around"), TEXT("Space jumps a gap. At a chest-high ledge, press Space to climb. Blue light is the lower floor. Warm light is a room."), FLinearColor::White, 16.f);
+			}
+			else
+			{
+				P->Toast(TEXT("Welcome to the World Dungeon"), FString::Printf(TEXT("You are Crawler #%d. Descend before the level collapses."), P->CrawlerNumber), FLinearColor(1.f, 0.8f, 0.3f), 12.f);
+				P->Toast(TEXT("Find the Tutorial Guild"), TEXT("Talk to the Guildmaster near the big building (E)."), FLinearColor::White, 12.f);
+			}
 			P->AwardAchievement(FName("CrawlerRegistered"));
 		}
 	}), 1.5f, false);
@@ -79,9 +88,17 @@ void ADCCGameMode::BeginPlay()
 	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("DCCSelfTest")))
 	{
+		bSelfTest = true;
 		UE_LOG(LogDCC, Log, TEXT("[DCC-SELFTEST] enabled"));
 		Next(6.f);
 	}
+}
+
+bool ADCCGameMode::SetPause(APlayerController* PC, FCanUnpause CanUnpauseDelegate)
+{
+	// The enemy card pauses play. The headless self test uses world timers, which a pause would freeze.
+	if (bSelfTest) { return false; }
+	return Super::SetPause(PC, CanUnpauseDelegate);
 }
 
 void ADCCGameMode::ApplyDebugStart()

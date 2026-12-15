@@ -14,6 +14,7 @@ public:
 	virtual void InitGameState() override;
 	virtual void PostLogin(APlayerController* NewPlayer) override;
 	virtual void BeginPlay() override;
+	virtual bool SetPause(APlayerController* PC, FCanUnpause CanUnpauseDelegate = FCanUnpause()) override;
 
 private:
 	// Headless self test, enabled with the command-line switch -DCCSelfTest. Exercises the slice's server logic.
@@ -30,6 +31,7 @@ private:
 	int32 StartTries = 0;
 	void ApplyDebugStart();
 	FTimerHandle SelfTestTimer;
+	bool bSelfTest = false;
 	int32 Step = 0;
 	int32 Passed = 0;
 	int32 Failed = 0;

@@ -1,7 +1,11 @@
 # DCC Unreal (private Dungeon Crawler Carl game)
 
 Private game for Paul and family, not for sale. UE 5.9 (launcher engine `C:\Users\Paul.Clephan\Epic Games\UE_5.9`), Third Person base.
-Project: `D:\Projects\DCC-Unreal\DCC_Unreal_poc`. Current level: `/Game/DCC/L_DCC_HybridWorld_v17` (startup map). Floor 1 plan: `Docs/Floor1_Plan.md`.
+Project: `D:\Projects\DCC-Unreal\DCC_Unreal_poc`. Current level: `/Game/DCC/L_DCC_HybridWorld_v17` (startup map). Floor 1 plan: `Docs/Floor1_Plan.md`. Carry-on notes: `Docs/Handoff.md`.
+
+## Handoff
+Paul also uses Claude and Copilot. Copilot is Paul doing the steps himself, so write those steps so he can follow them.
+Read `Docs/Handoff.md` before changing the game. After every update, refresh its **Current state** and add a dated note under **Changes**. Keep book text out of it.
 
 ## Hard rules
 - Do NOT modify `D:\Projects\DCC_MMO\dcc-wow`, `mod-dcc-system`, `dcc-management`, AzerothCore, the DCC-WoW servers or the AI Management Bridge. Do not migrate databases. Do not deploy anything.

@@ -24,4 +24,5 @@ public:
 private:
 	TArray<FDCCToast> Toasts;
 	void Bar(float X, float Y, float W, float H, float Frac, FLinearColor Fill);
+	float DrawWrapped(UFont* Font, const FString& Text, float X, float Y, float MaxW, float Scale, const FLinearColor& Color);
 };

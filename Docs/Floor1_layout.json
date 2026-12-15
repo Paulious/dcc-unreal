@@ -1,0 +1,194 @@
+{
+  "seed": 1029,
+  "rooms": 90,
+  "counts": {
+    "arrival": 1,
+    "street": 33,
+    "tee": 2,
+    "cross": 13,
+    "mob": 13,
+    "nboss": 8,
+    "tavern": 4,
+    "puzzle": 4,
+    "bboss": 4,
+    "guild": 1,
+    "city": 1,
+    "safe": 6
+  },
+  "specials": [
+    {
+      "name": "Stairs in",
+      "kind": "arrival",
+      "borough": "Arrival",
+      "rooms_from_stair": 0
+    },
+    {
+      "name": "Slum 1",
+      "kind": "nboss",
+      "borough": "Slum",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Slum tavern",
+      "kind": "tavern",
+      "borough": "Slum",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Slum 2",
+      "kind": "nboss",
+      "borough": "Slum",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Slum puzzle",
+      "kind": "puzzle",
+      "borough": "Slum",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Slum boss",
+      "kind": "bboss",
+      "borough": "Slum",
+      "rooms_from_stair": 13
+    },
+    {
+      "name": "Market 1",
+      "kind": "nboss",
+      "borough": "Market",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Market tavern",
+      "kind": "tavern",
+      "borough": "Market",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Market 2",
+      "kind": "nboss",
+      "borough": "Market",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Market puzzle",
+      "kind": "puzzle",
+      "borough": "Market",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Mordecai",
+      "kind": "guild",
+      "borough": "Market",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Market boss",
+      "kind": "bboss",
+      "borough": "Market",
+      "rooms_from_stair": 13
+    },
+    {
+      "name": "Crystal 1",
+      "kind": "nboss",
+      "borough": "Crystal",
+      "rooms_from_stair": 11
+    },
+    {
+      "name": "Crystal tavern",
+      "kind": "tavern",
+      "borough": "Crystal",
+      "rooms_from_stair": 11
+    },
+    {
+      "name": "Crystal 2",
+      "kind": "nboss",
+      "borough": "Crystal",
+      "rooms_from_stair": 11
+    },
+    {
+      "name": "Crystal puzzle",
+      "kind": "puzzle",
+      "borough": "Crystal",
+      "rooms_from_stair": 11
+    },
+    {
+      "name": "Crystal boss",
+      "kind": "bboss",
+      "borough": "Crystal",
+      "rooms_from_stair": 10
+    },
+    {
+      "name": "Ruins 1",
+      "kind": "nboss",
+      "borough": "Ruins",
+      "rooms_from_stair": 18
+    },
+    {
+      "name": "Ruins tavern",
+      "kind": "tavern",
+      "borough": "Ruins",
+      "rooms_from_stair": 18
+    },
+    {
+      "name": "Ruins 2",
+      "kind": "nboss",
+      "borough": "Ruins",
+      "rooms_from_stair": 18
+    },
+    {
+      "name": "Ruins puzzle",
+      "kind": "puzzle",
+      "borough": "Ruins",
+      "rooms_from_stair": 18
+    },
+    {
+      "name": "Ruins boss",
+      "kind": "bboss",
+      "borough": "Ruins",
+      "rooms_from_stair": 17
+    },
+    {
+      "name": "City boss",
+      "kind": "city",
+      "borough": "Road",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Safe",
+      "kind": "safe",
+      "borough": "Ruins",
+      "rooms_from_stair": 18
+    },
+    {
+      "name": "Safe",
+      "kind": "safe",
+      "borough": "Ruins",
+      "rooms_from_stair": 18
+    },
+    {
+      "name": "Safe",
+      "kind": "safe",
+      "borough": "Slum",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Safe",
+      "kind": "safe",
+      "borough": "Slum",
+      "rooms_from_stair": 14
+    },
+    {
+      "name": "Safe",
+      "kind": "safe",
+      "borough": "Crystal",
+      "rooms_from_stair": 11
+    },
+    {
+      "name": "Safe",
+      "kind": "safe",
+      "borough": "Crystal",
+      "rooms_from_stair": 11
+    }
+  ]
+}

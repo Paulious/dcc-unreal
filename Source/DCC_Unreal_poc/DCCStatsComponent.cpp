@@ -1,4 +1,5 @@
 #include "DCCStatsComponent.h"
+#include "DCCPlayerController.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/Pawn.h"
 #include "Net/UnrealNetwork.h"
@@ -45,6 +46,13 @@ void UDCCStatsComponent::SetMaxHealth(float NewMax, bool bFill)
 void UDCCStatsComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser)
 {
 	if (bDead || Damage <= 0.f) { return; }
+	if (const APawn* VictimPawn = Cast<APawn>(DamagedActor))
+	{
+		if (const ADCCPlayerController* PC = Cast<ADCCPlayerController>(VictimPawn->GetController()))
+		{
+			if (PC->IsProtecting()) { return; }
+		}
+	}
 	if (InstigatedBy) { Attackers.AddUnique(InstigatedBy); }
 	Health = FMath::Max(0.f, Health - Damage);
 	if (Health <= 0.f)
